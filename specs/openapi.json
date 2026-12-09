@@ -34449,6 +34449,13 @@
                         "Carne Asada Burrito"
                       ]
                     },
+                    "item_group_id": {
+                      "type": "string",
+                      "description": "The case-sensitive product group ID from your catalog. Empty values are treated as omitted.",
+                      "examples": [
+                        "SHIRT-123"
+                      ]
+                    },
                     "quantity": {
                       "type": "integer",
                       "minimum": 0,
