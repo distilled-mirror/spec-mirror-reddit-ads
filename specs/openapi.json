@@ -2216,7 +2216,7 @@
                     ],
                     "properties": {
                       "breakdowns": {
-                        "description": "Aggregations summarizing specific metrics or statistics. Up to **3 items** (4 with `COUNTRY` and `REGION`) can be chosen.\n\n> **Important:** Starting December 8, 2026, the following requests will return a `400 Bad Request`:\n\n- Requests using `HOUR` for a range longer than 7 days. The requested range can be any continuous 7-day period.\n- Requests containing more than 1 of `KEYWORD`, `COMMUNITY` (legacy `SUBREDDIT`), `INTEREST`, or `LANGUAGE`.\n- Requests that combine any of those 4 breakdowns with `DMA` (`METRO`), `REGION`, `GALLERY_ITEM_ID` (`CAROUSEL_CARD`), `OS_TYPE`, or `COUNTRY`.\n\n[Review the upcoming Reporting API changes and migration guidance](https://ads-api.reddit.com/docs/v3/guides/programs/reporting/upcoming-reporting-api-changes).\n",
+                        "description": "Aggregations summarizing specific metrics or statistics. Up to **3 items** (4 with `COUNTRY` and `REGION`) can be chosen.\n\nRequests return `400 Bad Request` in these cases.\n\n- Requests use `HOUR` for a date range longer than 7 days. Split longer ranges into requests of 7 days or less.\n- Requests contain more than 1 of `KEYWORD`, `COMMUNITY` (legacy `SUBREDDIT`), `INTEREST`, or `LANGUAGE`.\n- Requests combine any of those breakdowns with `DMA` (`METRO`), `REGION`, `GALLERY_ITEM_ID` (`CAROUSEL_CARD`), `OS_TYPE`, or `COUNTRY`.\n",
                         "examples": [
                           [
                             "CAMPAIGN_ID",
@@ -2255,7 +2255,7 @@
                         }
                       },
                       "fields": {
-                        "description": "Fields to return in your metrics. \n> **Important:** `CLICK_ATTRIBUTION_WINDOW`, `VIEW_ATTRIBUTION_WINDOW`, `GALLERY_ITEM_CAPTION`, and slot-based custom conversion event fields matching `CONVERSION_CUSTOM_EVENT_1_*` through `CONVERSION_CUSTOM_EVENT_20_*` are **legacy fields**. Use `conversion_custom_events` to request custom conversion events by name going forward.\n",
+                        "description": "Fields to return in your metrics.\n\nRequests that select any of these fields return `400 Bad Request`.\n\n- Unified app-install fields in the form `APP_INSTALL_<EVENT>_COUNT`, `APP_INSTALL_<EVENT>_ECPA`, or `APP_INSTALL_<EVENT>_CVR`, where `<EVENT>` is `INSTALL`, `SIGN_UP`, `APP_LAUNCH`, `SEARCH`, `VIEW_CONTENT`, `ADD_PAYMENT_INFO`, `ADD_TO_CART`, `PURCHASE`, `COMPLETED_TUTORIAL`, `LEVEL_ACHIEVED`, or `SPEND_CREDITS`. The same applies to `APP_INSTALL_REVENUE`, `APP_INSTALL_TOTAL_CONVERSIONS`, and `APP_INSTALL_ROAS_DOUBLE`.\n- Legacy aggregate fields `CONVERSION_CUSTOM_AVG_VALUE`, `CONVERSION_CUSTOM_CLICKS`, `CONVERSION_CUSTOM_ECPA`, `CONVERSION_CUSTOM_TOTAL_ITEMS`, `CONVERSION_CUSTOM_TOTAL_VALUE`, and `CONVERSION_CUSTOM_VIEWS`.\n- Numbered custom conversion fields `CONVERSION_CUSTOM_EVENT_1_*` through `CONVERSION_CUSTOM_EVENT_20_*`.\n\nUse attribution-specific app-install fields such as `APP_INSTALL_MMP_INSTALL_COUNT` or `APP_INSTALL_SKAN_INSTALL_COUNT`.\n[Request custom conversion metrics by event name](https://ads-api.reddit.com/docs/v3/guides/programs/reporting/get-custom-event-report#name-key-structure) in `conversion_custom_events`.\n\n`CLICK_ATTRIBUTION_WINDOW`, `VIEW_ATTRIBUTION_WINDOW`, and `GALLERY_ITEM_CAPTION` are legacy fields.\n",
                         "examples": [
                           [
                             "CPC"
@@ -8735,7 +8735,7 @@
                 ],
                 "properties": {
                   "data": {
-                    "$ref": "#/components/schemas/components_schema_post"
+                    "$ref": "#/components/schemas/components_schema_post_creation"
                   }
                 }
               }
@@ -18494,9 +18494,6 @@
       },
       "components_enums_report_breakdown": {
         "description": "How you would like your metrics broken down.",
-        "x-enumDescriptions": {
-          "HOUR": "For ranges longer than 7 days, this breakdown returns `400 Bad Request` starting December 8, 2026."
-        },
         "type": "string",
         "example": "CAMPAIGN_ID",
         "enum": [
@@ -18523,7 +18520,7 @@
         ]
       },
       "components_enums_report_field": {
-        "description": "A field that you want returned in your metrics. \n\n> **Important:** Slot-based custom conversion event fields matching `CONVERSION_CUSTOM_EVENT_1_*` through `CONVERSION_CUSTOM_EVENT_20_*` are **legacy fields**. Use\n`conversion_custom_events` to request custom conversion events by name going forward.\n",
+        "description": "A field to return in the report metrics. Use `conversion_custom_events` to request\ncustom conversion events by name.\n",
         "x-enumDescriptions": {
           "CLICK_ATTRIBUTION_WINDOW": "Legacy field.",
           "VIEW_ATTRIBUTION_WINDOW": "Legacy field.",
@@ -18541,24 +18538,6 @@
           "AD_UPDATE_TIME",
           "ADGROUP_CREATE_TIME",
           "ADGROUP_UPDATE_TIME",
-          "APP_INSTALL_ADD_PAYMENT_INFO_COUNT",
-          "APP_INSTALL_ADD_PAYMENT_INFO_CVR",
-          "APP_INSTALL_ADD_PAYMENT_INFO_ECPA",
-          "APP_INSTALL_ADD_TO_CART_COUNT",
-          "APP_INSTALL_ADD_TO_CART_CVR",
-          "APP_INSTALL_ADD_TO_CART_ECPA",
-          "APP_INSTALL_APP_LAUNCH_COUNT",
-          "APP_INSTALL_APP_LAUNCH_CVR",
-          "APP_INSTALL_APP_LAUNCH_ECPA",
-          "APP_INSTALL_COMPLETED_TUTORIAL_COUNT",
-          "APP_INSTALL_COMPLETED_TUTORIAL_CVR",
-          "APP_INSTALL_COMPLETED_TUTORIAL_ECPA",
-          "APP_INSTALL_INSTALL_COUNT",
-          "APP_INSTALL_INSTALL_CVR",
-          "APP_INSTALL_INSTALL_ECPA",
-          "APP_INSTALL_LEVEL_ACHIEVED_COUNT",
-          "APP_INSTALL_LEVEL_ACHIEVED_CVR",
-          "APP_INSTALL_LEVEL_ACHIEVED_ECPA",
           "APP_INSTALL_MMP_AD_CLICK_COUNT",
           "APP_INSTALL_MMP_AD_CLICK_CVR",
           "APP_INSTALL_MMP_AD_CLICK_ECPA",
@@ -18637,17 +18616,6 @@
           "APP_INSTALL_MMP_VIEW_CONTENT_COUNT",
           "APP_INSTALL_MMP_VIEW_CONTENT_CVR",
           "APP_INSTALL_MMP_VIEW_CONTENT_ECPA",
-          "APP_INSTALL_PURCHASE_COUNT",
-          "APP_INSTALL_PURCHASE_CVR",
-          "APP_INSTALL_PURCHASE_ECPA",
-          "APP_INSTALL_REVENUE",
-          "APP_INSTALL_ROAS_DOUBLE",
-          "APP_INSTALL_SEARCH_COUNT",
-          "APP_INSTALL_SEARCH_CVR",
-          "APP_INSTALL_SEARCH_ECPA",
-          "APP_INSTALL_SIGN_UP_COUNT",
-          "APP_INSTALL_SIGN_UP_CVR",
-          "APP_INSTALL_SIGN_UP_ECPA",
           "APP_INSTALL_SKAN_AD_CLICK_COUNT",
           "APP_INSTALL_SKAN_AD_CLICK_CVR",
           "APP_INSTALL_SKAN_AD_CLICK_ECPA",
@@ -18727,13 +18695,6 @@
           "APP_INSTALL_SKAN_VIEW_CONTENT_COUNT",
           "APP_INSTALL_SKAN_VIEW_CONTENT_CVR",
           "APP_INSTALL_SKAN_VIEW_CONTENT_ECPA",
-          "APP_INSTALL_SPEND_CREDITS_COUNT",
-          "APP_INSTALL_SPEND_CREDITS_CVR",
-          "APP_INSTALL_SPEND_CREDITS_ECPA",
-          "APP_INSTALL_TOTAL_CONVERSIONS",
-          "APP_INSTALL_VIEW_CONTENT_COUNT",
-          "APP_INSTALL_VIEW_CONTENT_CVR",
-          "APP_INSTALL_VIEW_CONTENT_ECPA",
           "BID_STRATEGY",
           "CAMPAIGN_CREATE_TIME",
           "CAMPAIGN_ID",
@@ -18752,152 +18713,6 @@
           "CONVERSION_ADD_TO_WISHLIST_TOTAL_ITEMS",
           "CONVERSION_ADD_TO_WISHLIST_TOTAL_VALUE",
           "CONVERSION_ADD_TO_WISHLIST_VIEWS",
-          "CONVERSION_CUSTOM_AVG_VALUE",
-          "CONVERSION_CUSTOM_CLICKS",
-          "CONVERSION_CUSTOM_ECPA",
-          "CONVERSION_CUSTOM_EVENT_10_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_10_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_10_ECPA",
-          "CONVERSION_CUSTOM_EVENT_10_ROAS",
-          "CONVERSION_CUSTOM_EVENT_10_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_10_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_10_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_11_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_11_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_11_ECPA",
-          "CONVERSION_CUSTOM_EVENT_11_ROAS",
-          "CONVERSION_CUSTOM_EVENT_11_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_11_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_11_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_12_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_12_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_12_ECPA",
-          "CONVERSION_CUSTOM_EVENT_12_ROAS",
-          "CONVERSION_CUSTOM_EVENT_12_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_12_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_12_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_13_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_13_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_13_ECPA",
-          "CONVERSION_CUSTOM_EVENT_13_ROAS",
-          "CONVERSION_CUSTOM_EVENT_13_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_13_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_13_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_14_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_14_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_14_ECPA",
-          "CONVERSION_CUSTOM_EVENT_14_ROAS",
-          "CONVERSION_CUSTOM_EVENT_14_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_14_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_14_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_15_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_15_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_15_ECPA",
-          "CONVERSION_CUSTOM_EVENT_15_ROAS",
-          "CONVERSION_CUSTOM_EVENT_15_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_15_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_15_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_16_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_16_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_16_ECPA",
-          "CONVERSION_CUSTOM_EVENT_16_ROAS",
-          "CONVERSION_CUSTOM_EVENT_16_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_16_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_16_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_17_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_17_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_17_ECPA",
-          "CONVERSION_CUSTOM_EVENT_17_ROAS",
-          "CONVERSION_CUSTOM_EVENT_17_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_17_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_17_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_18_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_18_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_18_ECPA",
-          "CONVERSION_CUSTOM_EVENT_18_ROAS",
-          "CONVERSION_CUSTOM_EVENT_18_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_18_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_18_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_19_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_19_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_19_ECPA",
-          "CONVERSION_CUSTOM_EVENT_19_ROAS",
-          "CONVERSION_CUSTOM_EVENT_19_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_19_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_19_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_1_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_1_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_1_ECPA",
-          "CONVERSION_CUSTOM_EVENT_1_ROAS",
-          "CONVERSION_CUSTOM_EVENT_1_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_1_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_1_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_20_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_20_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_20_ECPA",
-          "CONVERSION_CUSTOM_EVENT_20_ROAS",
-          "CONVERSION_CUSTOM_EVENT_20_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_20_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_20_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_2_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_2_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_2_ECPA",
-          "CONVERSION_CUSTOM_EVENT_2_ROAS",
-          "CONVERSION_CUSTOM_EVENT_2_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_2_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_2_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_3_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_3_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_3_ECPA",
-          "CONVERSION_CUSTOM_EVENT_3_ROAS",
-          "CONVERSION_CUSTOM_EVENT_3_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_3_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_3_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_4_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_4_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_4_ECPA",
-          "CONVERSION_CUSTOM_EVENT_4_ROAS",
-          "CONVERSION_CUSTOM_EVENT_4_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_4_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_4_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_5_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_5_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_5_ECPA",
-          "CONVERSION_CUSTOM_EVENT_5_ROAS",
-          "CONVERSION_CUSTOM_EVENT_5_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_5_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_5_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_6_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_6_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_6_ECPA",
-          "CONVERSION_CUSTOM_EVENT_6_ROAS",
-          "CONVERSION_CUSTOM_EVENT_6_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_6_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_6_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_7_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_7_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_7_ECPA",
-          "CONVERSION_CUSTOM_EVENT_7_ROAS",
-          "CONVERSION_CUSTOM_EVENT_7_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_7_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_7_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_8_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_8_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_8_ECPA",
-          "CONVERSION_CUSTOM_EVENT_8_ROAS",
-          "CONVERSION_CUSTOM_EVENT_8_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_8_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_8_VIEWS",
-          "CONVERSION_CUSTOM_EVENT_9_AVG_VALUE",
-          "CONVERSION_CUSTOM_EVENT_9_CLICKS",
-          "CONVERSION_CUSTOM_EVENT_9_ECPA",
-          "CONVERSION_CUSTOM_EVENT_9_ROAS",
-          "CONVERSION_CUSTOM_EVENT_9_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_EVENT_9_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_EVENT_9_VIEWS",
-          "CONVERSION_CUSTOM_TOTAL_ITEMS",
-          "CONVERSION_CUSTOM_TOTAL_VALUE",
-          "CONVERSION_CUSTOM_VIEWS",
           "CONVERSION_LEAD_AVG_VALUE",
           "CONVERSION_LEAD_CLICKS",
           "CONVERSION_LEAD_ECPA",
@@ -34942,6 +34757,7 @@
             "enum": [
               "CAROUSEL",
               "IMAGE",
+              "INTERACTIVE",
               "TEXT",
               "VIDEO"
             ]
@@ -36704,6 +36520,173 @@
           "TEXT",
           "VIDEO"
         ]
+      },
+      "allow_comments": {
+        "type": "boolean",
+        "description": "Whether comments are allowed on the post. See how to [manage comments](https://business.reddithelp.com/s/article/Managing-ads-with-comments-on).",
+        "examples": [
+          true
+        ]
+      },
+      "body": {
+        "type": "string",
+        "description": "The content for text posts.",
+        "maxLength": 40000,
+        "examples": [
+          "This is the body of the example post."
+        ]
+      },
+      "content": {
+        "type": "array",
+        "maxItems": 40,
+        "description": "The post's content. Image, video, and text posts support only 1 item.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "call_to_action": {
+              "$ref": "#/components/schemas/components_enums_call_to_action"
+            },
+            "caption": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A carousel image's caption.",
+              "maxLength": 180,
+              "examples": [
+                "This is the caption for the image."
+              ]
+            },
+            "destination_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The URL to navigate users to on click. Required for image and carousel posts.",
+              "examples": [
+                "https://example.com"
+              ]
+            },
+            "display_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Shows instead of the destination URL. Must match the destination URL domain.",
+              "examples": [
+                "https://example.com"
+              ]
+            },
+            "media_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The post's media URL. Required for image, video and carousel posts.",
+              "examples": [
+                "https://example.com/image.jpg"
+              ]
+            }
+          }
+        }
+      },
+      "headline": {
+        "type": "string",
+        "description": "The post's title.",
+        "examples": [
+          "Example post"
+        ]
+      },
+      "is_richtext": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the text post body uses richtext.",
+        "examples": [
+          true
+        ]
+      },
+      "post_url-2": {
+        "type": "string",
+        "description": "The post URL.",
+        "examples": [
+          "https://www.reddit.com/r/u_adsapi/comments/1a2b3c/example_post/"
+        ],
+        "readOnly": true
+      },
+      "profile_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The post's profile ID.",
+        "examples": [
+          "t2_1a2b3c"
+        ],
+        "pattern": "^t2_.*",
+        "readOnly": true
+      },
+      "thumbnail_url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The post's thumbnail URL. Required for video posts. See the [thumbnail requirements for your ad type](https://business.reddithelp.com/s/article/Reddit-Ad-Unit-Specifications#ad-types).",
+        "examples": [
+          "https://example.com/image.jpg"
+        ]
+      },
+      "components_schema_post_creation": {
+        "title": "PostCreation",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "allow_comments": {
+            "$ref": "#/components/schemas/allow_comments"
+          },
+          "body": {
+            "$ref": "#/components/schemas/body"
+          },
+          "content": {
+            "$ref": "#/components/schemas/content"
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/components_schema_created_at"
+          },
+          "headline": {
+            "$ref": "#/components/schemas/headline"
+          },
+          "id": {
+            "$ref": "#/components/schemas/id-9"
+          },
+          "is_richtext": {
+            "$ref": "#/components/schemas/is_richtext"
+          },
+          "post_url": {
+            "$ref": "#/components/schemas/post_url-2"
+          },
+          "profile_id": {
+            "$ref": "#/components/schemas/profile_id"
+          },
+          "thumbnail_url": {
+            "$ref": "#/components/schemas/thumbnail_url"
+          },
+          "type": {
+            "type": "string",
+            "description": "The [post type](https://business.reddithelp.com/s/article/Reddit-Ad-Unit-Specifications#ad-types).",
+            "examples": [
+              "IMAGE"
+            ],
+            "enum": [
+              "CAROUSEL",
+              "IMAGE",
+              "TEXT",
+              "VIDEO"
+            ]
+          }
+        }
       },
       "components_enums_text_format": {
         "type": "string",
